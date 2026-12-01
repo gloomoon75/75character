@@ -109,7 +109,7 @@ button{cursor:pointer}
 .main{padding-block:36px 72px;padding-inline:clamp(16px,4vw,56px);min-width:0}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;max-width:960px}
 .head h2{font-family:var(--f-disp);font-size:36px;margin:0 0 8px;line-height:1.15;letter-spacing:.04em;text-wrap:balance}
-.head h2::before{content:"CHARACTER";display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.35em;color:var(--gold);font-weight:500;margin-bottom:6px}
+.head h2::before{content:attr(data-kicker);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.35em;color:var(--gold);font-weight:500;margin-bottom:6px}
 .head .sub{color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .head .sub .inp{border-radius:999px;padding:5px 14px;background:var(--surface);border:1px solid var(--line)}
 .head .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -167,6 +167,45 @@ button{cursor:pointer}
 .dock{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
 .dock .panel{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
 .dock select,.dock .inp{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:7px 10px;width:100%}
+.item label.switch{display:flex;margin:0}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .tr{width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+.tr{background:var(--accent)}
+.switch input:checked+.tr::after{transform:translateX(18px)}
+.switch input:focus-visible+.tr{outline:2px solid var(--accent);outline-offset:2px}
+.sgroup{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:18px 18px 8px;box-shadow:var(--shadow)}
+.sgroup h3{font-family:var(--f-disp);font-size:20px;margin:0 0 4px;letter-spacing:.05em}
+.sgroup>.hint{display:block;margin-bottom:6px}
+.sitem{padding:12px 0 14px;border-top:1px dashed var(--line)}
+.sitem:first-of-type{border-top:0}
+.sitem .lab{font-family:var(--f-disp);font-weight:600;font-size:14.5px;letter-spacing:.05em;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
+.sitem .lab small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.opts.wide{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.opts.pills{display:flex;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 10px;font-size:13.5px;transition:background .15s,border-color .15s,color .15s}
+.opts.pills .opt{border-radius:999px;padding:7px 18px}
+.opt:hover{border-color:var(--accent);color:var(--accent)}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.sitem .note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.kchip{display:inline-block;font-family:var(--f-body);font-size:10px;font-weight:500;letter-spacing:.08em;padding:0 7px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);margin-right:6px;vertical-align:2px}
+.card-list .kgrp{font-size:10.5px;letter-spacing:.25em;color:var(--side-muted);margin:10px 0 2px 4px}
+.card-list .kgrp:first-child{margin-top:0}
+.kindpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kindpick .opt{display:flex;flex-direction:column;gap:2px;padding:12px 8px}
+.kindpick .opt small{font-size:11px;opacity:.75}
+.secbox{margin:28px 0 12px;max-width:960px}
+.secbox h3{font-family:var(--f-disp);font-size:20px;margin:0 0 4px;letter-spacing:.05em}
+.secbox:first-child{margin-top:0}
+.aicount{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:0 0 14px;max-width:960px;text-align:center;padding:8px;border:1px dashed var(--line);border-radius:999px}
+.aicount.over{color:var(--err);border-color:var(--err)}
+.dlg-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.checks-grid{display:flex;flex-direction:column;gap:6px}
+.count.over{color:var(--err);font-weight:600}
+.fhint{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
 .chk{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:2px;background:var(--surface-2)}
 .seg button{border:0;background:transparent;padding:4px 12px;font-size:12.5px;border-radius:999px}
@@ -238,13 +277,13 @@ code,.mono{font-family:var(--f-mono);font-size:.92em}
   <aside class="side">
     <div class="brand"><h1><b>75</b>專用角色卡備份小幫手</h1><small>Character Card Archive</small><span class="author">作者：懶人阿暝</span></div>
     <div class="side-actions">
-      <button class="btn primary wide" id="btnNew" type="button">＋ 新增角色</button>
+      <button class="btn primary wide" id="btnNew" type="button">＋ 新增</button>
       <button class="btn" id="btnImport" type="button">匯入 zip／txt</button>
       <button class="btn" id="btnExportAll" type="button">全部匯出</button>
       <input type="file" id="fileImport" accept=".zip,.txt" multiple hidden>
     </div>
     <div class="mobile-bar"><select id="mobileSel" aria-label="切換角色"></select></div>
-    <div class="sec-label lib">角色庫</div>
+    <div class="sec-label lib">卡片庫</div>
     <ul class="card-list" id="cardList"></ul>
     <div class="theme-box">
       <div class="sec-label">主題顏色</div>
@@ -264,17 +303,52 @@ var CORE = (function(){
   var EXTRA_N = 10;
   // 自訂清單：key, 顯示名稱, 簡稱(側欄), 錨點前綴, 欄位 [屬性, 標題, 型態]
   var LISTS=[
+    {key:'cmds', name:'指令', short:'指令', pre:'cm', titleLabel:'名稱', limit:20, nameRule:true,
+     intro:'建立聊天時可用「/」選用的指令。每個角色最多 20 個。',
+     fields:[['title','名稱','line',10,'例：內心話','只能用文字和數字，不能有空格或符號'],['desc','說明','line',30,'聊天的人會看到的簡短說明',''],['body','給角色的指示','text',400,'只在選用這個指令的那一回合傳給角色的內容','聊天的人看不到這段內容']]},
     {key:'modes', name:'專屬模式', short:'模式', pre:'m', titleLabel:'欄位名稱', fields:[['title','欄位名稱','line'],['desc','模式說明','text'],['role','ROLE','text'],['guide','RESPONSE GUIDELINES','text']]},
     {key:'scenes', name:'場景', short:'場景', pre:'sc', titleLabel:'標題', fields:[['title','標題','line'],['goal','場景目標','text'],['open','開場情況','text'],['bg','場景背景','text']]}
   ];
+  var STYLE=[
+    {sec:'進行方式', desc:'設定文風與劇情發展。沒有選擇的項目會照目前的方式回覆。', items:[
+      ['diff','難度',['簡單','普通','困難','極限']],
+      ['pace','劇情節奏',['快','自然','慢']]]},
+    {sec:'故事演出', items:[
+      ['pov','旁白視角',['第一人稱','第二人稱','第三人稱']],
+      ['tense','時態',['過去式','現在式']],
+      ['len','回覆長度',['短','中','長','自動']],
+      ['expr','表現方式',['對話較多','基本','動作較多']],
+      ['mood','氛圍',['戀愛','療癒','嚴肅','病嬌','奇幻','動作','懸疑','恐怖'],2],
+      ['genre','文章風格',['戀愛心理小說','冷硬派','夜想文學','溫暖青春故事','動作','王道奇幻','輕小說','心理恐怖','不設定']]]}
+  ];
+  var STYLE_ITEMS=[]; STYLE.forEach(function(g){ g.items.forEach(function(it){ STYLE_ITEMS.push(it) }) });
+  var STYLE_NOTE_MAX=300;
+  function blankStyle(){ var o={note:''}; STYLE_ITEMS.forEach(function(it){ o[it[0]]= it[3]?[]:'' }); return o; }
+  function parseStyleInto(t,sty){
+    parseFields(t,'風格').fields.forEach(function(f){
+      if(f.label==='風格備註'){ sty.note=f.value; return; }
+      var it=STYLE_ITEMS.filter(function(x){return x[1]===f.label})[0]; if(!it) return;
+      var v=f.value.trim(); if(!v) return;
+      if(it[3]) sty[it[0]]=v.split(/[、,，\n]+/).map(function(x){return x.trim()}).filter(function(x){return it[2].indexOf(x)>=0}).slice(0,it[3]);
+      else if(it[2].indexOf(v)>=0) sty[it[0]]=v;
+    });
+  }
+  function styleParts(sty){
+    sty=sty||blankStyle(); var sp=[], any=false;
+    STYLE_ITEMS.forEach(function(it){ var v=sty[it[0]]; v= it[3]? (v||[]).join('、') : (v||''); if(v) any=true; sp.push(it[1]+(v?'\n'+v:'')); });
+    if(sty.note && sty.note.trim()) any=true;
+    sp.push('風格備註'+(sty.note?'\n'+sty.note:''));
+    return any?sp:null;
+  }
   function blankCard(name){
     var x=[]; for(var i=0;i<EXTRA_N;i++) x.push('');
-    return {id:uid(), name:name||'未命名',
+    return {id:uid(), kind:'char', name:name||'未命名',
       p:{name:name||'',age:'',job:'',quote:'',desc:'',note:''},
-      b:{gender:'',info:'',persona:'',speech:''},
+      b:{gender:'',info:'',persona:'',speech:'',free:false,prompt:''},
+      style:blankStyle(),
       d:{likes:'',dislikes:'',bday:'',x:x},
       o:{script:'',dialog:''},
-      stories:[], events:[], modes:[], scenes:[], draft:'', unknown:[]};
+      stories:[], events:[], cmds:[], modes:[], scenes:[], draft:'', unknown:[]};
   }
   function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
 
@@ -287,7 +361,8 @@ var CORE = (function(){
   };
   var ALLOWED = {
     '個人資料':['姓名','年齡','性別','職業','來自角色的一句話','敘述','創作者筆記'],
-    '基本設定':['性別','基本資訊','性格','說話風格與習慣'],
+    '基本設定':['性別','基本資訊','性格','說話風格與習慣','角色提示詞'],
+    '風格':STYLE_ITEMS.map(function(it){return it[1]}).concat(['風格備註']),
     '詳細設定':['喜歡','不喜歡','生日','附加資訊'],
     '首場':['情境腳本','角色對話'],
     '故事':['解鎖故事時的提示語','故事標題','內容'],
@@ -316,13 +391,15 @@ var CORE = (function(){
     })};
   }
 
-  function cardFromFiles(folderName, files){ // files: {basename(no .txt): text}
+  function charFromFiles(folderName, files){ // files: {basename(no .txt): text}
     var c=blankCard(folderName), st=[], ev=[], lx={};
     Object.keys(files).forEach(function(k){
       var t=files[k], m;
-      if(FILES[k]){
+      if(k==='風格'){ parseStyleInto(t,c.style);
+      } else if(FILES[k]){
         var parsed=parseFields(t,k);
         parsed.fields.forEach(function(f){
+          if(k==='基本設定' && f.label==='角色提示詞'){ c.b.prompt=f.value; c.b.free=true; return; }
           var def=FILES[k].filter(function(d){return d[0]===f.label})[0]; if(!def && f.label==='性別') def=['性別','b.gender'];
           if(def) set(c,def[1],f.value);
           else { var xm=f.label.match(/^附加資訊 (\d+)$/); if(xm){var n=+xm[1]; if(n>=1&&n<=EXTRA_N) c.d.x[n-1]=f.value;} }
@@ -360,12 +437,14 @@ var CORE = (function(){
   function safeName(t){ return String(t||'').replace(/[\\\/:*?"<>|\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/[. ]+$/,''); }
   function itemFile(prefix,i,title){ var t=safeName(title); return prefix+'-'+(i+1)+(t?'-'+t:''); }
   function toCRLF(s){return s.replace(/\r\n?/g,'\n').replace(/\n/g,'\r\n')}
-  function serialize(card){
+  function serializeChar(card){
     var out=[];
     function file(name,parts,pre){out.push({name:name+'.txt', text:toCRLF((pre?pre+'\n\n':'')+parts.join('\n\n'))})}
     ['個人資料','基本設定'].forEach(function(k){
+      if(k==='基本設定' && card.b.free){ file(k,['角色提示詞 *'+(card.b.prompt?'\n'+card.b.prompt:'')]); return; }
       file(k, FILES[k].filter(function(d){return !(d[0]==='性別' && !String(get(card,d[1])||'').trim())}).map(function(d){return blk(d[0],d[3],d[2],get(card,d[1]))}));
     });
+    var sp=styleParts(card.style); if(sp) file('風格',sp);
     var det=[];
     FILES['詳細設定'].forEach(function(d){var v=get(card,d[1]); if(v&&v.trim()) det.push(blk(d[0],d[3],d[2],v))});
     card.d.x.forEach(function(v,i){ if(v&&v.trim()) det.push('附加資訊 '+(i+1)+'\n'+v) });
@@ -382,7 +461,9 @@ var CORE = (function(){
     var f=[];
     function add(tab,file,label,text,anchor){f.push({tab:tab,file:file,label:label,text:text||'',anchor:anchor})}
     FILES['個人資料'].forEach(function(d){add('profile','個人資料',d[0],get(card,d[1]),d[1])});
-    FILES['基本設定'].forEach(function(d){add('basic','基本設定',d[0],get(card,d[1]),d[1])});
+    if(card.b.free) add('basic','基本設定','角色提示詞',card.b.prompt,'b.prompt');
+    else FILES['基本設定'].forEach(function(d){add('basic','基本設定',d[0],get(card,d[1]),d[1])});
+    if(card.style) add('style','風格','風格備註',card.style.note,'style.note');
     FILES['詳細設定'].forEach(function(d){add('detail','詳細設定',d[0],get(card,d[1]),d[1])});
     card.d.x.forEach(function(v,i){add('detail','詳細設定','附加資訊 '+(i+1),v,'d.x.'+i)});
     FILES['首場'].forEach(function(d){add('opening','首場',d[0],get(card,d[1]),d[1])});
@@ -392,16 +473,17 @@ var CORE = (function(){
     return f;
   }
   function nz(s){return String(s||'').replace(/\s+/g,'').toLowerCase()}
-  function check(card, library){
+  function checkChar(card, library){
     var issues=[], fields=allFields(card);
     function push(sev,msg,where,tab,anchor){issues.push({sev:sev,msg:msg,where:where,tab:tab,anchor:anchor})}
     // required
-    [['p.name','姓名','profile'],['p.age','年齡','profile'],['p.job','職業','profile'],['p.quote','來自角色的一句話','profile'],
-     ['b.info','基本資訊','basic'],['b.persona','性格','basic'],['b.speech','說話風格與習慣','basic']].forEach(function(r){
+    [['p.name','姓名','profile'],['p.age','年齡','profile'],['p.job','職業','profile'],['p.quote','來自角色的一句話','profile']].concat(
+     card.b.free ? [['b.prompt','角色提示詞','basic']] : [['b.info','基本資訊','basic'],['b.persona','性格','basic'],['b.speech','說話風格與習慣','basic']]).forEach(function(r){
       if(!String(get(card,r[0])||'').trim()) push('err','必填欄位「'+r[1]+'」是空的', r[2]==='profile'?'個人資料':'基本設定', r[2], r[0]);
     });
     card.stories.forEach(function(s,i){ if(!s.title.trim()||!s.content.trim()) push('err','故事缺少'+(!s.title.trim()?'標題':'內容'),'故事-'+(i+1),'stories','s.'+s.id) });
-    LISTS.forEach(function(L){ (card[L.key]||[]).forEach(function(o,i){ if(!String(o.title||'').trim()) push('warn',L.name+'沒有'+L.titleLabel,L.name+'-'+(i+1),L.key,L.pre+'.'+o.id) }); });
+    checkLists(card,LISTS,push);
+    if(card.style && card.style.note.length>STYLE_NOTE_MAX) push('err','風格備註超過 '+STYLE_NOTE_MAX+' 字（目前 '+card.style.note.length+' 字）','風格','style','style.note');
     // leftovers from other cards
     var own=[card.name,card.p.name].map(nz);
     (library||[]).forEach(function(o){
@@ -419,7 +501,190 @@ var CORE = (function(){
     return issues;
   }
 
-  return {LISTS:LISTS,itemFile:itemFile,blankCard:blankCard,uid:uid,parseFields:parseFields,cardFromFiles:cardFromFiles,serialize:serialize,check:check,FILES:FILES,EXTRA_N:EXTRA_N,get:get,set:set,norm:norm};
+
+  // ================= 通用：清單檢查 =================
+  function tagList(v){ return String(v||'').split(/[、,，\n]+/).map(function(x){return x.trim()}).filter(Boolean); }
+  function checkLists(card,lists,push){
+    lists.forEach(function(L){
+      var arr=card[L.key]||[];
+      if(L.limit && arr.length>L.limit) push('err',L.name+'超過上限（最多 '+L.limit+' 個，目前 '+arr.length+' 個）',L.name,L.tab||L.key,'');
+      if(L.totalMax){ var tot=arr.reduce(function(a,o){return a+String(o.content||'').length},0); if(tot>L.totalMax) push('err',L.name+'合計超過 '+L.totalMax+' 字（目前 '+tot+' 字）',L.name,L.tab||L.key,''); }
+      arr.forEach(function(o,i){
+        var where=L.name+'-'+(i+1), an=L.pre+'.'+o.id, tab=L.tab||L.key;
+        if(L.titleLabel){
+          if(!String(o.title||'').trim()) push(L.titleReq===false?'warn':(L.nameRule?'err':'warn'),L.name+'沒有'+L.titleLabel,where,tab,an);
+          else if(L.nameRule && /[^\p{L}\p{N}]/u.test(o.title)) push('err',L.titleLabel+'「'+o.title+'」只能用文字和數字，不能有空格或符號',where,tab,an);
+        }
+        L.fields.forEach(function(f){
+          if(!f[3]) return;
+          if(f[2]==='tags'){ var n=tagList(o[f[0]]).length; if(n>f[3]) push('err','「'+f[1]+'」超過 '+f[3]+' 個（目前 '+n+' 個）',where,tab,an); return; }
+          if(String(o[f[0]]||'').length>f[3]) push('err','「'+f[1]+'」超過 '+f[3]+' 字（目前 '+String(o[f[0]]).length+' 字）',where,tab,an);
+        });
+      });
+    });
+  }
+  // ================= 通用：單頁表單 =================
+  // field: [key,label,type,max,placeholder,hint,required]
+  function valOut(f,v){ return f[2]==='bool' ? (v?'是':'否') : (v||''); }
+  function singleParts(def,obj){ return def.fields.filter(function(f){return !f[7]}).map(function(f){ var v=valOut(f,obj[f[0]]); return f[1]+(f[6]?' *':'')+(v?'\n'+v:''); }); }
+  function parseSingleInto(def,t,obj){
+    parseFields(t,null,def.fields.map(function(f){return f[1]})).fields.forEach(function(f){
+      var d=def.fields.filter(function(x){return x[1]===f.label})[0]; if(!d) return;
+      obj[d[0]] = d[2]==='bool' ? /^(是|true|on|開|1)$/i.test(f.value.trim()) : f.value;
+    });
+  }
+  function blankObj(fields){ var o={}; fields.forEach(function(f){ o[f[0]] = f[2]==='bool'?false:''; }); return o; }
+  function checkSingle(def,obj,push){
+    def.fields.forEach(function(f){
+      var v=obj[f[0]];
+      if(f[6] && !String(v||'').trim()) push('err','必填欄位「'+f[1]+'」是空的',def.file,def.tab,def.obj+'.'+f[0]);
+      if(f[3]){ if(f[2]==='tags'){ var n=tagList(v).length; if(n>f[3]) push('err','「'+f[1]+'」超過 '+f[3]+' 個（目前 '+n+' 個）',def.file,def.tab,def.obj+'.'+f[0]); }
+        else if(String(v||'').length>f[3]) push('err','「'+f[1]+'」超過 '+f[3]+' 字（目前 '+String(v).length+' 字）',def.file,def.tab,def.obj+'.'+f[0]); }
+    });
+  }
+  function listFiles(lists,card,file){
+    lists.forEach(function(L){ (card[L.key]||[]).forEach(function(o,i){
+      file(itemFile(L.name,i,L.titleLabel?o.title:''), L.fields.map(function(f){ var v=valOut(f,o[f[0]]); return f[1]+(v?'\n'+v:''); }));
+    }); });
+  }
+  function parseListFile(L,t){ var o={}; L.fields.forEach(function(f){ o[f[0]]= f[2]==='bool'?false:''; });
+    parseSingleInto({fields:L.fields},t,o); return o; }
+  function eventParts(e){ return ['時間和地點'+(e.loc?'\n'+e.loc:''), '標題'+(e.title?'\n'+e.title:''), '內容'+(e.content?'\n'+e.content:'')]; }
+  function parseEvent(t){ var e={loc:'',title:'',content:''}; parseFields(t,'事件').fields.forEach(function(f){ if(f.label==='時間和地點')e.loc=f.value; if(f.label==='標題')e.title=f.value; if(f.label==='內容')e.content=f.value; }); return e; }
+  var CMDS=LISTS[0];
+
+  // ================= 設定集 =================
+  var LORE_INFO={file:'設定集資訊', obj:'info', tab:'linfo', fields:[
+    ['title','標題','line',50,'例：雲海群島','',true],
+    ['desc','說明','text',200,'例：漂浮在雲海上的群島，靠飛空艇往來','選填'],
+    ['public','公開設定','bool',0,'','其他用戶可以查看此設定集'],
+    ['link','允許其他創作者連結','bool',0,'','僅限連結自己的角色']]};
+  var LORE_LISTS=[{key:'items', name:'項目', short:'項目', pre:'li', tab:'litems', titleLabel:'標題',
+    fields:[['title','標題','line',50,'請輸入項目標題',''],['keys','關鍵字','tags',10,'例：飛空艇、浮島（用「、」分隔）','聊天中出現此關鍵字時，此設定會傳送給 AI'],['content','內容','text',2000,'請描述這個世界/設定','']]}];
+  function blankLore(name){ var c={id:uid(), kind:'lore', name:name||'未命名', info:blankObj(LORE_INFO.fields), items:[]}; c.info.title=name||''; return c; }
+  function serializeLore(card){
+    var out=[]; function file(n,parts){ out.push({name:n+'.txt', text:toCRLF(parts.join('\n\n'))}); }
+    file(LORE_INFO.file, singleParts(LORE_INFO,card.info));
+    listFiles(LORE_LISTS,card,file);
+    return out;
+  }
+  function loreFromFiles(folder,files){
+    var c=blankLore(folder), lx=[];
+    Object.keys(files).forEach(function(k){ var t=files[k], m;
+      if(k===LORE_INFO.file) parseSingleInto(LORE_INFO,t,c.info);
+      else if((m=k.match(/^項目-(\d+)(?:-.*)?$/))){ var o=parseListFile(LORE_LISTS[0],t); o.n=+m[1]; lx.push(o); }
+    });
+    c.items=lx.sort(function(a,b){return a.n-b.n}).map(function(o){ delete o.n; o.id=uid(); return o; });
+    c.name=folder||c.info.title||'未命名';
+    return c;
+  }
+  function checkLore(card){
+    var issues=[]; function push(sev,msg,where,tab,anchor){issues.push({sev:sev,msg:msg,where:where,tab:tab,anchor:anchor})}
+    checkSingle(LORE_INFO,card.info,push); checkLists(card,LORE_LISTS,push);
+    return issues;
+  }
+
+  // ================= 群像劇 =================
+  var D_PROMPT={file:'提示詞', obj:'prompt', tab:'dprompt', fields:[
+    ['title','標題','line',40,'例）這個夏天，我們不能再只是朋友','',true],
+    ['desc','說明','text',0,'請描述情境、關係與世界觀','AI 會讀這個欄位。世界觀、背景、目前的情境等貫穿整個故事的設定請寫在這裡。這段內容也會直接顯示在作品介紹頁（開啟「自訂介紹」時會改顯示那段文字）。',true],
+    ['narr','旁白（不公開）','text',0,'設定推動故事的旁白\n例）以獨白呈現角色的內心想法。','只有 AI 會讀這個欄位。可以寫劇情推進方式、配角與路人、場景或世界觀補充、角色的隱藏設定等，不想公開或不適合放進角色卡的內容。']]};
+  var D_INTRO={file:'介紹', obj:'intro', tab:'dintro', fields:[
+    ['short','簡短介紹','line',40,'與標題一同顯示的介紹',''],
+    ['tags','主題標籤','tags',10,'加上 # 讓更多人找到（用「、」分隔）',''],
+    ['custom','自訂介紹','bool',0,'','以自訂介紹取代提示詞公開。可配合作品自由撰寫'],
+    ['customText','自訂介紹內容','text',0,'撰寫介紹',''],
+    ['showEx','公開情境範例','bool',0,'','']]};
+  var AI_MAX=3000;
+  var D_LISTS=[
+    {key:'chars', name:'角色', short:'角色', pre:'dc', tab:'dprompt', titleLabel:'名稱', limit:10,
+     intro:'作品封面可以在「介紹」分頁的「封面圖片」另外設定。角色圖片不會備份，只記錄文字。',
+     fields:[['title','名稱','line',30,'短一點的名字比較好叫，例）大和',''],['intro','簡介','text',0,'寫下外貌、個性、說話方式與關係，角色會更鮮明','會公開在作品介紹頁。想隱藏的設定請寫在下方的「非公開設定」。'],['secret','非公開設定','text',0,'例）其實就是事件的真兇，到最後都對使用者隱瞞。','只有 AI 會讀這個欄位，不會顯示在作品介紹頁。會計入字數。']]},
+    {key:'profiles', name:'推薦的多重檔案', short:'檔案', pre:'dp', tab:'dprompt', titleLabel:'名稱', limit:5,
+     intro:'玩家開始聊天時可從中選擇，否則使用自己的多重檔案。不計入字數限制。',
+     fields:[['title','名稱','line',30,'短一點的名字比較好叫（例：亞紀）',''],['useOwn','使用玩家本人的名字','bool',0,'',''],['short','簡短介紹','text',50,'一眼就能看懂的介紹。⚠️ 不會傳送給 AI',''],['desc','說明','text',1000,'寫得越具體越有沉浸感（例：18 歲，身高 180 公分）','']]},
+    {key:'examples', name:'情境範例', short:'範例', pre:'dx', tab:'dprompt', titleLabel:'', totalMax:2000,
+     intro:'不計入總字數限制，所有範例合計最多 2,000 字。AI 每次回覆都會讀這些範例，並模仿角色的說話方式與台詞感覺。範例中寫到的物品或事件也可能再次出現在聊天中，修改設定時請一併修改範例。台詞要加引號這類格式，請寫在「風格」分頁的風格備註。',
+     fields:[['content','內容','dialog',0,'旁白：……\n使用者：……\n角色名：……','每一句前面標上說話的人，可用下方按鈕插入。']]},
+    {key:'openings', name:'開場設定', short:'開場', pre:'do', tab:'dopen', titleLabel:'開場設定名稱', limit:3,
+     intro:'玩家開始聊天時可以選擇。最多可建立 3 個，第 1 個是預設。',
+     fields:[['title','開場設定名稱','line',30,'例：朋友關係、十年後',''],['situation','開場情境','text',1000,'{{user}} 的角色、與登場人物的關係、故事開始的時間點等','只有 AI 看得到，不會顯示在畫面上。只有玩家選擇的開場設定內容會反映在聊天中。'],['story','故事的開頭','dialog',1500,'旁白：……\n角色名：……','所有多重檔案共用同一段開頭。開頭裡的圖片不會備份，只記錄文字。']]},
+    {key:'imgs', name:'情境圖片', short:'圖片', pre:'di', tab:'dimgs', titleLabel:'情境說明',
+     intro:'隨著劇情進行，會一起送出符合場景的圖片。圖片本身不會備份，這裡只記錄文字設定。',
+     fields:[['title','情境說明','text',100,'這張圖片出現的情境（例：下雨的夜晚，夏允笑著幫你撐傘）',''],['who','人物','who',0,'','請選擇這是誰的表情或場景，會配合該角色出現的場景送出。'],['hint','解鎖提示（選填）','line',20,'鎖定圖片上顯示的提示（例：在雨中）','']]},
+    {key:'bgs', name:'背景', short:'背景', pre:'db', tab:'dimgs', titleLabel:'地點名稱',
+     intro:'會依對話地點顯示在聊天室後方，只有角色移動到其他地方時才會切換。沒有人物的場景圖最適合。圖片本身不會備份。',
+     fields:[['title','地點名稱','line',100,'只寫地點名稱（例：茶水間、頂樓、公司大廳）','']]}
+  ];
+  var IMG_TOTAL=100;
+  function blankDrama(name){
+    var c={id:uid(), kind:'drama', name:name||'未命名', prompt:blankObj(D_PROMPT.fields), intro:blankObj(D_INTRO.fields), lore:'', style:blankStyle(), events:[], cmds:[]};
+    D_LISTS.forEach(function(L){ c[L.key]=[]; });
+    c.prompt.title=name||''; return c;
+  }
+  function aiCount(card){ var n=String(card.prompt.desc||'').length+String(card.prompt.narr||'').length;
+    (card.chars||[]).forEach(function(o){ n+=String(o.intro||'').length+String(o.secret||'').length; }); return n; }
+  function dramaOrder(){ var by={}; D_LISTS.forEach(function(L){by[L.key]=L}); return by; }
+  function serializeDrama(card){
+    var out=[], by=dramaOrder(); function file(n,parts){ out.push({name:n+'.txt', text:toCRLF(parts.join('\n\n'))}); }
+    file(D_PROMPT.file, singleParts(D_PROMPT,card.prompt));
+    listFiles([by.chars,by.profiles,by.examples],card,file);
+    var sp=styleParts(card.style); if(sp) file('風格',sp);
+    listFiles([by.openings],card,file);
+    card.events.forEach(function(e,i){ file(itemFile('事件',i,e.title), eventParts(e)); });
+    if(String(card.lore||'').trim()) file('設定集',['連結的設定集\n'+card.lore.trim()]);
+    listFiles([by.imgs,by.bgs],card,file);
+    file(D_INTRO.file, singleParts(D_INTRO,card.intro));
+    listFiles([CMDS],card,file);
+    return out;
+  }
+  function dramaFromFiles(folder,files){
+    var c=blankDrama(folder), lx={}, ev=[];
+    var all=D_LISTS.concat([CMDS]);
+    Object.keys(files).forEach(function(k){ var t=files[k], m;
+      if(k===D_PROMPT.file) parseSingleInto(D_PROMPT,t,c.prompt);
+      else if(k===D_INTRO.file) parseSingleInto(D_INTRO,t,c.intro);
+      else if(k==='風格') parseStyleInto(t,c.style);
+      else if(k==='設定集'){ var pf=parseFields(t,null,['連結的設定集']).fields; c.lore=pf.length?pf[0].value:norm(t).trim(); }
+      else if((m=k.match(/^事件-(\d+)(?:-.*)?$/))){ var e=parseEvent(t); e.n=+m[1]; ev.push(e); }
+      else if((m=k.match(/^(.+?)-(\d+)(?:-.*)?$/))){
+        var L=all.filter(function(x){return x.name===m[1]})[0]; if(!L) return;
+        var o=parseListFile(L,t); o.n=+m[2]; (lx[L.key]=lx[L.key]||[]).push(o);
+      }
+    });
+    all.forEach(function(L){ c[L.key]=(lx[L.key]||[]).sort(function(a,b){return a.n-b.n}).map(function(o){ delete o.n; o.id=uid(); return o; }); });
+    c.events=ev.sort(function(a,b){return a.n-b.n}).map(function(e){ return {id:uid(),loc:e.loc,title:e.title,content:e.content}; });
+    c.name=folder||c.prompt.title||'未命名';
+    return c;
+  }
+  function checkDrama(card){
+    var issues=[]; function push(sev,msg,where,tab,anchor){issues.push({sev:sev,msg:msg,where:where,tab:tab,anchor:anchor})}
+    checkSingle(D_PROMPT,card.prompt,push);
+    var n=aiCount(card); if(n>AI_MAX) push('err','AI 設定字數超過 '+AI_MAX+' 字（目前 '+n+' 字：說明＋旁白＋角色簡介與非公開設定）','提示詞','dprompt','');
+    if(!(card.chars||[]).length) push('warn','還沒有任何角色','提示詞','dprompt','');
+    if(!(card.openings||[]).length) push('err','至少需要一個開場設定','開場','dopen','');
+    checkLists(card,D_LISTS.concat([CMDS]).map(function(L){ return L.key==='cmds'?Object.assign({},L,{tab:'cmds'}):L; }),push);
+    var imgN=(card.imgs||[]).length+(card.bgs||[]).length; if(imgN>IMG_TOTAL) push('err','情境圖片＋背景超過 '+IMG_TOTAL+' 張（目前 '+imgN+' 張）','情境圖片','dimgs','');
+    if(card.style && card.style.note.length>STYLE_NOTE_MAX) push('err','風格備註超過 '+STYLE_NOTE_MAX+' 字','風格','style','style.note');
+    checkSingle(D_INTRO,card.intro,push);
+    return issues;
+  }
+
+  // ================= 分派 =================
+  var KIND_FOLDER={char:'角色', lore:'設定集', drama:'群像劇'};
+  function kindOf(c){ return c&&c.kind||'char'; }
+  function serialize(card){ var k=kindOf(card); return k==='lore'?serializeLore(card):k==='drama'?serializeDrama(card):serializeChar(card); }
+  function check(card,lib){ var k=kindOf(card); return k==='lore'?checkLore(card):k==='drama'?checkDrama(card):checkChar(card,lib); }
+  function detectKind(files,hint){
+    if(hint==='設定集'||files[LORE_INFO.file]!=null) return 'lore';
+    if(hint==='群像劇'||files[D_PROMPT.file]!=null) return 'drama';
+    return 'char';
+  }
+  function cardFromFiles(folder,files,hint){ var k=detectKind(files,hint); return k==='lore'?loreFromFiles(folder,files):k==='drama'?dramaFromFiles(folder,files):charFromFiles(folder,files); }
+  function allLists(){ return LISTS.concat(LORE_LISTS,D_LISTS); }
+  function findList(key){ return allLists().filter(function(L){return L.key===key})[0]; }
+
+  return {LORE_INFO:LORE_INFO,LORE_LISTS:LORE_LISTS,D_PROMPT:D_PROMPT,D_INTRO:D_INTRO,D_LISTS:D_LISTS,AI_MAX:AI_MAX,IMG_TOTAL:IMG_TOTAL,aiCount:aiCount,tagList:tagList,blankLore:blankLore,blankDrama:blankDrama,KIND_FOLDER:KIND_FOLDER,kindOf:kindOf,findList:findList,LISTS:LISTS,STYLE:STYLE,STYLE_ITEMS:STYLE_ITEMS,STYLE_NOTE_MAX:STYLE_NOTE_MAX,blankStyle:blankStyle,itemFile:itemFile,blankCard:blankCard,uid:uid,parseFields:parseFields,cardFromFiles:cardFromFiles,serialize:serialize,check:check,FILES:FILES,EXTRA_N:EXTRA_N,get:get,set:set,norm:norm};
 })();
 if(typeof module!=='undefined') module.exports=CORE;
 /* ===== END CORE ===== */
@@ -476,8 +741,13 @@ function load(){
   if(!s||!s.cards) s={cards:[],cur:null,tab:'profile',templates:[]};
   if(!s.templates) s.templates=[];
   if(!s.fold) s.fold={};
-  s.cards.forEach(function(c){ C.LISTS.forEach(function(L){ if(!c[L.key]) c[L.key]=[]; }); });
-  s.cards.forEach(function(c){ while(c.d.x.length<C.EXTRA_N) c.d.x.push(''); });
+  s.cards.forEach(function(c){ if(!c.kind) c.kind='char'; });
+  s.cards.filter(function(c){return c.kind==='drama'}).forEach(function(c){ var b=C.blankDrama(''); Object.keys(b).forEach(function(k){ if(c[k]===undefined) c[k]=b[k]; }); });
+  s.cards=s.cards.filter(function(c){return c&&c.kind});
+  s.cards.filter(function(c){return c.kind==='char'}).forEach(function(c){ C.LISTS.forEach(function(L){ if(!c[L.key]) c[L.key]=[]; });
+    if(c.b.free===undefined) c.b.free=false; if(c.b.prompt===undefined) c.b.prompt='';
+    var bs=C.blankStyle(); if(!c.style) c.style=bs; else Object.keys(bs).forEach(function(k){ if(c.style[k]===undefined) c.style[k]=bs[k]; }); });
+  s.cards.forEach(function(c){ if(c.kind==='char') while(c.d.x.length<C.EXTRA_N) c.d.x.push(''); });
   if(!s.cur||!s.cards.some(function(c){return c.id===s.cur})) s.cur=s.cards[0]?s.cards[0].id:null;
   return s;
 }
@@ -505,12 +775,23 @@ function armButton(btn,label,fn){ // two-step confirm
 function renderSide(){
   var ul=document.getElementById('cardList'); ul.innerHTML='';
   var sel=document.getElementById('mobileSel'); sel.innerHTML='';
-  S.cards.forEach(function(c){
-    var b=h('button',{type:'button','aria-current':c.id===S.cur?'true':'false',onclick:function(){S.cur=c.id;save();renderAll()}},[
-      h('span',{class:'nm',text:c.name||'未命名'}),
-      h('span',{class:'meta',text:['故事 '+c.stories.length,'事件 '+c.events.length].concat(C.LISTS.map(function(L){return L.short+' '+c[L.key].length})).join(' · ')})]);
-    ul.appendChild(h('li',null,[b]));
-    var o=h('option',{value:c.id,text:c.name}); if(c.id===S.cur)o.selected=true; sel.appendChild(o);
+  var KN={char:'角色',lore:'設定集',drama:'群像劇'};
+  function meta(c){
+    if(c.kind==='lore') return '項目 '+c.items.length;
+    if(c.kind==='drama') return ['角色 '+c.chars.length,'開場 '+c.openings.length,'事件 '+c.events.length,'指令 '+c.cmds.length].join(' · ');
+    return ['故事 '+c.stories.length,'事件 '+c.events.length].concat(C.LISTS.map(function(L){return L.short+' '+c[L.key].length})).join(' · ');
+  }
+  ['char','lore','drama'].forEach(function(k){
+    var list=S.cards.filter(function(c){return C.kindOf(c)===k}); if(!list.length) return;
+    ul.appendChild(h('li',{class:'kgrp',text:KN[k]+'（'+list.length+'）'}));
+    var og=h('optgroup',{label:KN[k]}); sel.appendChild(og);
+    list.forEach(function(c){
+      var b=h('button',{type:'button','aria-current':c.id===S.cur?'true':'false',onclick:function(){S.cur=c.id;save();renderAll()}},[
+        h('span',{class:'nm',text:c.name||'未命名'}),
+        h('span',{class:'meta',text:meta(c)})]);
+      ul.appendChild(h('li',null,[b]));
+      var o=h('option',{value:c.id,text:c.name}); if(c.id===S.cur)o.selected=true; og.appendChild(o);
+    });
   });
   sel.onchange=function(){S.cur=sel.value;save();renderAll()};
 }
@@ -581,16 +862,22 @@ function foldAllBtns(sel){
 function copyBtn(get){ return h('button',{class:'btn ghost sm',type:'button',text:'複製',onclick:function(){copyText(get())}}); }
 
 /* ---------- tabs ---------- */
-var TABS=[['profile','個人資料'],['basic','基本設定'],['opening','首場'],['stories','故事'],['detail','詳細設定'],['events','事件'],['modes','專屬模式'],['scenes','場景'],['draft','草稿整理'],['check','檢查'],['preview','輸出預覽']];
+var TABS_CHAR=[['profile','個人資料'],['basic','基本設定'],['style','風格'],['opening','首場'],['stories','故事'],['detail','詳細設定'],['events','事件'],['cmds','指令'],['modes','專屬模式'],['scenes','場景'],['draft','草稿整理'],['check','檢查'],['preview','輸出預覽']];
+var TABS_LORE=[['linfo','基本資訊'],['litems','項目'],['check','檢查'],['preview','輸出預覽']];
+var TABS_DRAMA=[['dprompt','提示詞'],['style','風格'],['dopen','開場'],['events','事件'],['dlore','設定集'],['dimgs','情境圖片'],['dintro','介紹'],['cmds','指令'],['check','檢查'],['preview','輸出預覽']];
+function tabsFor(card){ return card.kind==='lore'?TABS_LORE:card.kind==='drama'?TABS_DRAMA:TABS_CHAR; }
+var KICKER={char:'CHARACTER',lore:'SETTING COLLECTION',drama:'ENSEMBLE DRAMA'};
+function reId(c){ c.id=C.uid(); Object.keys(c).forEach(function(k){ if(Array.isArray(c[k])) c[k].forEach(function(o){ if(o&&typeof o==='object'&&'id' in o) o.id=C.uid(); }); }); return c; }
 function renderMain(){
   var m=document.getElementById('main'); m.innerHTML='';
   var card=cur();
   if(!card){ m.appendChild(h('div',{class:'empty',text:'還沒有角色。按左上「新增角色」或「匯入 zip」開始。'})); return; }
-  var title=h('h2',{text:card.name});
+  var TABS=tabsFor(card); if(!TABS.some(function(t){return t[0]===S.tab})) S.tab=TABS[0][0];
+  var title=h('h2',{text:card.name,'data-kicker':KICKER[card.kind]||''});
   var nameInp=h('input',{class:'inp',type:'text',id:'cardName','aria-label':'資料夾名稱',style:'max-width:220px'}); nameInp.value=card.name;
   nameInp.addEventListener('input',function(){card.name=nameInp.value||'未命名';title.textContent=card.name;save();renderSide()});
   var exp=h('button',{class:'btn primary',type:'button',text:'匯出這張 (.zip)',onclick:function(){exportZip([card],card.name+'.zip')}});
-  var dup=h('button',{class:'btn',type:'button',text:'複製一份',onclick:function(){var c=JSON.parse(JSON.stringify(card));c.id=C.uid();c.name=card.name+'（副本）';c.stories.forEach(function(s){s.id=C.uid()});c.events.forEach(function(e){e.id=C.uid()});C.LISTS.forEach(function(L){c[L.key].forEach(function(o){o.id=C.uid()})});S.cards.push(c);S.cur=c.id;save();renderAll();toast('已複製成新角色')}});
+  var dup=h('button',{class:'btn',type:'button',text:'複製一份',onclick:function(){var c=reId(JSON.parse(JSON.stringify(card)));c.name=card.name+'（副本）';S.cards.push(c);S.cur=c.id;save();renderAll();toast('已複製一份')}});
   var del=h('button',{class:'btn danger',type:'button',text:'刪除'});
   armButton(del,'再按一次刪除',function(){ S.cards=S.cards.filter(function(c){return c.id!==card.id}); S.cur=S.cards[0]?S.cards[0].id:null; save(); renderAll(); toast('已刪除'); });
   m.appendChild(h('div',{class:'head'},[
@@ -604,7 +891,8 @@ function renderMain(){
   });
   m.appendChild(tabs);
   var body=h('div',{id:'tabBody'}); m.appendChild(body);
-  ({profile:tProfile,basic:tBasic,detail:tDetail,opening:tOpening,stories:tStories,events:tEvents,modes:function(c,e){tCustom(c,e,'modes')},scenes:function(c,e){tCustom(c,e,'scenes')},draft:tDraft,check:tCheck,preview:tPreview})[S.tab](card,body);
+  ({linfo:function(c,e){e.appendChild(cap('→ 設定集資訊.txt'));singleForm(c,e,C.LORE_INFO);e.appendChild(h('p',{class:'hint',text:'封面圖片不會備份，只記錄文字。'}))},litems:function(c,e){tCustom(c,e,'items')},dprompt:tDPrompt,dopen:function(c,e){tCustom(c,e,'openings')},dlore:tDLore,dimgs:tDImgs,dintro:function(c,e){e.appendChild(cap('→ 介紹.txt'));singleForm(c,e,C.D_INTRO);e.appendChild(h('p',{class:'hint',text:'封面圖片不會備份，只記錄文字。'}))},
+   profile:tProfile,basic:tBasic,style:tStyle,cmds:function(c,e){tCustom(c,e,'cmds')},detail:tDetail,opening:tOpening,stories:tStories,events:tEvents,modes:function(c,e){tCustom(c,e,'modes')},scenes:function(c,e){tCustom(c,e,'scenes')},draft:tDraft,check:tCheck,preview:tPreview})[S.tab](card,body);
   badge();
 }
 function badge(){
@@ -629,9 +917,59 @@ function tProfile(card,el){
 function tBasic(card,el){
   el.appendChild(cap('→ 基本設定.txt'));
   var F=h('div',{class:'fields'});
-  F.appendChild(fieldBox(card,'b.info','基本資訊','*',{big:true}));
-  F.appendChild(fieldBox(card,'b.persona','性格','*',{big:true}));
-  F.appendChild(fieldBox(card,'b.speech','說話風格與習慣','*',{big:true}));
+  var cb=h('input',{type:'checkbox',id:'freeSw'}); cb.checked=!!card.b.free;
+  cb.addEventListener('change',function(){
+    card.b.free=cb.checked;
+    if(card.b.free && !card.b.prompt.trim()){
+      var parts=[['基本資訊',card.b.info],['性格',card.b.persona],['說話風格與習慣',card.b.speech]].filter(function(x){return String(x[1]||'').trim()});
+      if(parts.length){ card.b.prompt=parts.map(function(x){return '# '+x[0]+'\n'+x[1].trim()}).join('\n\n'); toast('已把三格內容合併成一格，可以再自行調整'); }
+    }
+    save(); renderMain();
+  });
+  F.appendChild(h('div',{class:'field'},[
+    h('label',{class:'switch',for:'freeSw'},[cb,h('span',{class:'tr'}),h('span',null,[h('span',{class:'tag',text:'以自由格式撰寫'}),h('div',{class:'hint',text:card.b.free?'已開啟：基本資訊、性格、說話風格與習慣合併成一格「角色提示詞」。':'開啟後，可以把基本資訊、性格、說話風格與習慣寫成一大格角色提示詞。'})])])]));
+  if(card.b.free){
+    F.appendChild(fieldBox(card,'b.prompt','角色提示詞','*',{big:true}));
+    F.appendChild(h('p',{class:'hint',style:'margin:0',text:'原本三格的內容仍會保留，關掉開關就會回來；開著時只會匯出「角色提示詞」。'}));
+  } else {
+    F.appendChild(fieldBox(card,'b.info','基本資訊','*',{big:true}));
+    F.appendChild(fieldBox(card,'b.persona','性格','*',{big:true}));
+    F.appendChild(fieldBox(card,'b.speech','說話風格與習慣','*',{big:true}));
+  }
+  el.appendChild(F);
+}
+function tStyle(card,el){
+  el.appendChild(cap('→ 風格.txt　（全部沒選時不會輸出）'));
+  var st=card.style, F=h('div',{class:'fields'});
+  C.STYLE.forEach(function(g){
+    var box=h('div',{class:'sgroup'},[h('h3',{text:g.sec}), g.desc?h('span',{class:'hint',text:g.desc}):null]);
+    g.items.forEach(function(it){
+      var key=it[0], multi=it[3], wrap=h('div',{class:'opts'+(multi?' pills':(it[2].some(function(o){return o.length>4})?' wide':''))});
+      function draw(){
+        wrap.innerHTML='';
+        it[2].forEach(function(o){
+          var on= multi ? st[key].indexOf(o)>=0 : st[key]===o;
+          var full= multi && !on && st[key].length>=multi;
+          wrap.appendChild(h('button',{class:'opt',type:'button','aria-pressed':String(on),disabled:full?'':false,text:o,onclick:function(){
+            if(multi){ var i=st[key].indexOf(o); if(i>=0) st[key].splice(i,1); else if(st[key].length<multi) st[key].push(o); }
+            else st[key]= st[key]===o ? '' : o;
+            save(); draw();
+          }}));
+        });
+      }
+      draw();
+      box.appendChild(h('div',{class:'sitem'},[
+        h('div',{class:'lab'},[h('span',{text:it[1]}), multi?h('small',{text:'（最多 '+multi+' 個）'}):null]),
+        wrap, h('div',{class:'note',text:'不選擇時會依角色設定回覆'+(multi?'':'，再點一次可取消')})]));
+    });
+    F.appendChild(box);
+  });
+  var max=C.STYLE_NOTE_MAX, ta=h('textarea',{id:'f-style-note',spellcheck:'false',placeholder:'例）台詞請用「」框起來。'}); ta.value=st.note||'';
+  var cnt=h('span',{class:'count'});
+  function upd(){ cnt.textContent=ta.value.length+' / '+max; cnt.classList.toggle('over',ta.value.length>max); }
+  ta.addEventListener('input',function(){ st.note=ta.value; upd(); autosize(ta); save(); badge(); }); upd(); requestAnimationFrame(function(){autosize(ta)});
+  F.appendChild(h('div',{class:'field','data-anchor':'style.note'},[
+    h('div',{class:'field-top'},[h('label',{class:'tag',for:'f-style-note',text:'風格備註'}),h('span',{class:'hint',text:'請用文字寫下文體或格式。不計入提示詞字數。'}),cnt,copyBtn(function(){return ta.value})]), ta]));
   el.appendChild(F);
 }
 function tDetail(card,el){
@@ -697,43 +1035,139 @@ function listEditor(card,el,kind){
 function tStories(card,el){ el.appendChild(cap('→ 故事-1-故事標題.txt、故事-2-故事標題.txt…（依順序編號）')); listEditor(card,el,'s'); }
 function tEvents(card,el){ el.appendChild(cap('→ 事件-1-事件標題.txt、事件-2-事件標題.txt…（依順序編號）')); listEditor(card,el,'e'); }
 
-function tCustom(card,el,key){
-  var L=C.LISTS.filter(function(x){return x.key===key})[0], arr=card[key];
-  el.appendChild(cap('→ '+L.name+'-1-'+L.titleLabel+'.txt、'+L.name+'-2-'+L.titleLabel+'.txt…（依順序編號）'));
-  el.appendChild(h('div',{class:'toolbar'},[h('button',{class:'btn primary',type:'button',text:'＋ 新增'+L.name,onclick:function(){
-    var o={id:C.uid()}; L.fields.forEach(function(f){o[f[0]]=''}); arr.push(o); save(); renderAll();
-    requestAnimationFrame(function(){var last=document.querySelector('.item:last-child'); if(last)last.scrollIntoView({block:'center'})});
-  }})].concat(arr.length?foldAllBtns('.item[data-fold]'):[])));
+function fieldInput(obj,f,id,ctx){
+  // returns {node, get}
+  var key=f[0], type=f[2], max=f[3], x;
+  var cnt=h('span',{class:'count'}), warn=h('span',{style:'color:var(--err)'});
+  function upd(){
+    if(type==='bool') { cnt.textContent=''; return; }
+    if(type==='tags'){ var n=C.tagList(x.value).length; cnt.textContent=n+' / '+max+' 個'; cnt.classList.toggle('over',n>max); return; }
+    var n=x.value.length; cnt.textContent= max ? (n+' / '+max) : (n+' 字'); cnt.classList.toggle('over',!!max && n>max);
+    if(ctx && ctx.nameRule && key==='title') warn.textContent = (x.value && /[^\p{L}\p{N}]/u.test(x.value)) ? '　⚠ 有空格或符號' : '';
+  }
+  function changed(){ if(ctx&&ctx.onChange) ctx.onChange(key,obj[key]); save(); badge(); }
+  var top, body=[];
+  if(type==='bool'){
+    x=h('input',{type:'checkbox',id:id}); x.checked=!!obj[key];
+    x.addEventListener('change',function(){ obj[key]=x.checked; changed(); });
+    var sw=h('label',{class:'switch',for:id},[x,h('span',{class:'tr'}),h('span',null,[h('span',{class:'tag',text:f[1]}), f[5]?h('div',{class:'hint',text:f[5]}):null])]);
+    return {nodes:[sw], el:x};
+  }
+  if(type==='who'){
+    x=h('select',{class:'inp',id:id,style:'max-width:260px'});
+    var names=['無'].concat(((ctx&&ctx.card&&ctx.card.chars)||[]).map(function(c){return c.title}).filter(Boolean));
+    if(obj[key] && names.indexOf(obj[key])<0) names.push(obj[key]);
+    names.forEach(function(n){ var o=h('option',{value:n==='無'?'':n,text:n}); if((obj[key]||'')===(n==='無'?'':n)) o.selected=true; x.appendChild(o); });
+    x.addEventListener('change',function(){ obj[key]=x.value; changed(); });
+    top=h('div',{class:'field-top'},[h('label',{for:id,class:'tag',text:f[1]}),h('span',{class:'count'}),copyBtn(function(){return x.value||'無'})]);
+    return {nodes:[top, f[5]?h('div',{class:'hint',style:'margin:-4px 0 6px',text:f[5]}):null, x], el:x};
+  }
+  if(type==='line'||type==='tags'){ x=h('input',{class:'inp',type:'text',id:id,placeholder:f[4]||''}); }
+  else { x=h('textarea',{class:'inp',id:id,spellcheck:'false',placeholder:f[4]||'',style:'min-height:'+(type==='dialog'?140:110)+'px;resize:vertical;font-size:13.5px'}); requestAnimationFrame(function(){autosize(x)}); }
+  x.value=obj[key]||''; upd();
+  x.addEventListener('input',function(){ obj[key]=x.value; upd(); if(x.tagName==='TEXTAREA') autosize(x); changed(); });
+  top=h('div',{class:'field-top'},[h('label',{for:id,class:'tag',html:esc(f[1])+(f[6]?' <span class="req">*</span>':'')}),cnt,copyBtn(function(){return x.value})]);
+  body.push(top);
+  if(f[5] && type!=='line' && type!=='tags') body.push(h('div',{class:'hint',style:'margin:-4px 0 6px',text:f[5]}));
+  body.push(x);
+  if(f[5] && (type==='line'||type==='tags')) body.push(h('div',{class:'fhint'},[h('span',null,[f[5],warn])]));
+  if(type==='dialog'){
+    var who=['旁白','使用者'].concat(((ctx&&ctx.card&&ctx.card.chars)||[]).map(function(c){return c.title}).filter(Boolean));
+    function ins(t){ var a=x.selectionStart, b=x.selectionEnd; x.value=x.value.slice(0,a)+t+x.value.slice(b); x.selectionStart=x.selectionEnd=a+t.length; x.focus(); x.dispatchEvent(new Event('input')); }
+    var bar=h('div',{class:'dlg-btns'});
+    who.forEach(function(w){ bar.appendChild(h('button',{class:'btn sm',type:'button',text:w,onclick:function(){ var pre=(x.selectionStart>0 && x.value[x.selectionStart-1]!=='\n')?'\n':''; ins(pre+w+'：'); }})); });
+    bar.appendChild(h('button',{class:'btn sm',type:'button',text:'{{user}}',onclick:function(){ins('{{user}}')}}));
+    bar.appendChild(h('button',{class:'btn sm',type:'button',text:'*',onclick:function(){ins('*')}}));
+    body.push(bar);
+  }
+  return {nodes:body, el:x};
+}
+function singleForm(card,el,def){
+  var obj=card[def.obj], F=h('div',{class:'fields'});
+  def.fields.forEach(function(f){
+    var r=fieldInput(obj,f,'f-'+def.obj+'-'+f[0],{card:card});
+    F.appendChild(h('div',{class:'field','data-anchor':def.obj+'.'+f[0]},r.nodes));
+  });
+  el.appendChild(F);
+}
+function tCustom(card,el,key,opts){
+  opts=opts||{};
+  var L=C.findList(key), arr=card[key];
+  var wrap=h('div',{class:'secbox'});
+  if(opts.heading) wrap.appendChild(h('h3',{text:L.name}));
+  wrap.appendChild(cap('→ '+L.name+'-1'+(L.titleLabel?'-'+L.titleLabel:'')+'.txt、'+L.name+'-2'+(L.titleLabel?'-'+L.titleLabel:'')+'.txt…（依順序編號）'));
+  if(L.intro) wrap.appendChild(h('p',{class:'hint',style:'margin:-6px 0 14px;max-width:960px',text:L.intro}));
+  if(L.totalMax){ var tot=arr.reduce(function(a,o){return a+String(o.content||'').length},0); wrap.appendChild(h('p',{class:'aicount'+(tot>L.totalMax?' over':''),style:'text-align:left;border-radius:10px',text:'合計 '+tot+' / '+L.totalMax.toLocaleString()+' 字'})); }
+  var full=L.limit && arr.length>=L.limit;
   var list=h('div',{class:'items'});
+  wrap.appendChild(h('div',{class:'toolbar'},[h('button',{class:'btn primary',type:'button',disabled:full?'':false,text:full?('已達上限 '+L.limit+' 個'):('＋ 新增'+L.name+(L.limit?(' '+arr.length+'/'+L.limit):'')),onclick:function(){
+    var o={id:C.uid()}; L.fields.forEach(function(f){o[f[0]]= f[2]==='bool'?false:''}); arr.push(o); save(); renderAll();
+    requestAnimationFrame(function(){var b=document.querySelector('[data-anchor="'+L.pre+'.'+o.id+'"]'); if(b){b.scrollIntoView({block:'center'}); var i=b.querySelector('input,textarea'); if(i)i.focus({preventScroll:true});}});
+  }})].concat(arr.length?foldAllBtns('.item[data-fold^="'+L.pre+'."]'):[])));
   if(!arr.length) list.appendChild(h('div',{class:'empty',text:'還沒有'+L.name+'。'}));
   arr.forEach(function(it,i){
     var fk=L.pre+'.'+it.id, box=h('div',{class:'item','data-anchor':fk,'data-fold':fk});
-    var fnSpan=h('span',{class:'fname',text:C.itemFile(L.name,i,it.title)+'.txt'});
-    var head=h('div',{class:'item-head'},[foldBtn(box,fk),fnSpan,h('span',{class:'sp'})]);
+    function fname(){ return C.itemFile(L.name,i,L.titleLabel?it.title:'')+'.txt'; }
+    var fnSpan=h('span',{class:'fname',text:fname()});
+    var head=h('div',{class:'item-head'},[foldBtn(box,fk),fnSpan, (key==='openings'&&i===0)?h('span',{class:'kchip',text:'預設'}):null, h('span',{class:'sp'})]);
     head.appendChild(h('button',{class:'btn ghost sm',type:'button',text:'↑','aria-label':'上移',disabled:i===0?'':false,onclick:function(){arr.splice(i-1,0,arr.splice(i,1)[0]);save();renderMain()}}));
     head.appendChild(h('button',{class:'btn ghost sm',type:'button',text:'↓','aria-label':'下移',disabled:i===arr.length-1?'':false,onclick:function(){arr.splice(i+1,0,arr.splice(i,1)[0]);save();renderMain()}}));
-    head.appendChild(h('button',{class:'btn ghost sm',type:'button',text:'複製全文',onclick:function(){ copyText(L.fields.map(function(f){return f[1]+'\n'+(it[f[0]]||'')}).join('\n\n')) }}));
+    head.appendChild(h('button',{class:'btn ghost sm',type:'button',text:'複製全文',onclick:function(){ copyText(L.fields.map(function(f){var v=it[f[0]]; return f[1]+'\n'+(f[2]==='bool'?(v?'是':'否'):(v||''))}).join('\n\n')) }}));
     var d=h('button',{class:'btn ghost sm danger',type:'button',text:'刪除'}); armButton(d,'確定？',function(){arr.splice(i,1);save();renderAll()}); head.appendChild(d);
     box.appendChild(head);
     L.fields.forEach(function(f,k){
-      var fk=f[0], id=L.pre+'-'+it.id+'-'+fk, x;
-      if(f[2]==='line'){ x=h('input',{class:'inp',type:'text',id:id}); }
-      else { x=h('textarea',{class:'inp',id:id,spellcheck:'false',style:'min-height:'+(k===1?80:120)+'px;resize:vertical;font-size:13.5px'}); }
-      x.value=it[fk]||'';
-      var cnt=h('span',{class:'count',text:x.value.length+' 字'});
-      x.addEventListener('input',function(){ it[fk]=x.value; cnt.textContent=x.value.length+' 字'; if(fk==='title') fnSpan.textContent=C.itemFile(L.name,i,x.value)+'.txt'; if(f[2]!=='line') autosize(x); save(); badge(); });
-      if(f[2]!=='line') requestAnimationFrame(function(){autosize(x)});
-      box.appendChild(h('div',{class:'field-top',style:k?'margin:12px 0 4px':'margin-bottom:4px'},[h('label',{for:id,class:'tag',text:f[1]}),cnt,copyBtn(function(){return x.value})]));
-      box.appendChild(x);
+      var r=fieldInput(it,f,L.pre+'-'+it.id+'-'+f[0],{card:card,nameRule:L.nameRule,onChange:function(kk){ if(kk==='title') fnSpan.textContent=fname(); if(L.totalMax||key==='chars') liveCount(); }});
+      var sec=h('div',{style:k?'margin-top:12px':''},r.nodes); box.appendChild(sec);
     });
     list.appendChild(box);
   });
-  el.appendChild(list);
+  wrap.appendChild(list);
+  el.appendChild(wrap);
+  function liveCount(){ var a=document.getElementById('aiCount'); if(a&&card.kind==='drama'){ var n=C.aiCount(card); a.textContent='AI 設定字數 '+n.toLocaleString()+' / '+C.AI_MAX.toLocaleString(); a.classList.toggle('over',n>C.AI_MAX); }
+    if(L.totalMax){ var t=wrap.querySelector('.aicount'); if(t){ var tot=arr.reduce(function(a,o){return a+String(o.content||'').length},0); t.textContent='合計 '+tot+' / '+L.totalMax.toLocaleString()+' 字'; t.classList.toggle('over',tot>L.totalMax);} } }
+}
+function tDPrompt(card,el){
+  var n=C.aiCount(card);
+  el.appendChild(h('p',{class:'aicount'+(n>C.AI_MAX?' over':''),id:'aiCount',text:'AI 設定字數 '+n.toLocaleString()+' / '+C.AI_MAX.toLocaleString()}));
+  var top=h('div',{class:'secbox'},[h('h3',{text:'基本設定'}),cap('→ 提示詞.txt')]); el.appendChild(top);
+  var obj=card.prompt, F=h('div',{class:'fields'});
+  C.D_PROMPT.fields.forEach(function(f){
+    var r=fieldInput(obj,f,'f-prompt-'+f[0],{card:card,onChange:function(){ var a=document.getElementById('aiCount'); var m=C.aiCount(card); a.textContent='AI 設定字數 '+m.toLocaleString()+' / '+C.AI_MAX.toLocaleString(); a.classList.toggle('over',m>C.AI_MAX); }});
+    F.appendChild(h('div',{class:'field','data-anchor':'prompt.'+f[0]},r.nodes));
+  });
+  top.appendChild(F);
+  tCustom(card,el,'chars',{heading:true});
+  tCustom(card,el,'profiles',{heading:true});
+  var ex=C.findList('examples'); tCustom(card,el,'examples',{heading:true});
+}
+function tDLore(card,el){
+  el.appendChild(cap('→ 設定集.txt　（沒有連結時不會輸出）'));
+  el.appendChild(h('p',{class:'hint',style:'margin:-6px 0 14px',text:'記錄這部群像劇連結了哪些設定集，一行一個。'}));
+  var F=h('div',{class:'fields'});
+  var mine=S.cards.filter(function(c){return c.kind==='lore'});
+  function lines(){ return String(card.lore||'').split('\n').map(function(x){return x.trim()}).filter(Boolean); }
+  var ta=h('textarea',{id:'f-dlore',spellcheck:'false',placeholder:'例：雲海群島'}); ta.value=card.lore||''; requestAnimationFrame(function(){autosize(ta)});
+  if(mine.length){
+    var box=h('div',{class:'checks-grid'});
+    mine.forEach(function(c){ var t=c.info.title||c.name, id='lk-'+c.id, cb=h('input',{type:'checkbox',id:id}); cb.checked=lines().indexOf(t)>=0;
+      cb.addEventListener('change',function(){ var L=lines().filter(function(x){return x!==t}); if(cb.checked) L.push(t); card.lore=L.join('\n'); ta.value=card.lore; save(); });
+      box.appendChild(h('label',{class:'chk',for:id,style:'font-size:14px;color:var(--ink)'},[cb,t])); });
+    F.appendChild(h('div',{class:'field'},[h('div',{class:'field-top'},[h('span',{class:'tag',text:'從卡片庫選擇'})]),box]));
+  }
+  ta.addEventListener('input',function(){ card.lore=ta.value; autosize(ta); save(); });
+  F.appendChild(h('div',{class:'field'},[h('div',{class:'field-top'},[h('label',{class:'tag',for:'f-dlore',text:'連結的設定集'}),h('span',{class:'count'}),copyBtn(function(){return ta.value})]),ta]));
+  el.appendChild(F);
+}
+function tDImgs(card,el){
+  var n=card.imgs.length+card.bgs.length;
+  el.appendChild(h('p',{class:'aicount'+(n>C.IMG_TOTAL?' over':''),text:'共 '+n+' / '+C.IMG_TOTAL+' 張'}));
+  tCustom(card,el,'imgs',{heading:true});
+  tCustom(card,el,'bgs',{heading:true});
 }
 
 /* ---------- draft sorting ---------- */
 var TARGETS=[['p.name','個人資料 › 姓名'],['p.age','個人資料 › 年齡'],['p.job','個人資料 › 職業'],['p.quote','個人資料 › 一句話'],['p.desc','個人資料 › 敘述'],['p.note','個人資料 › 創作者筆記'],
-  ['b.info','基本設定 › 基本資訊'],['b.persona','基本設定 › 性格'],['b.speech','基本設定 › 說話風格與習慣'],
+  ['b.prompt','基本設定 › 角色提示詞（自由格式）'],['b.info','基本設定 › 基本資訊'],['b.persona','基本設定 › 性格'],['b.speech','基本設定 › 說話風格與習慣'],
   ['d.likes','詳細設定 › 喜歡'],['d.dislikes','詳細設定 › 不喜歡'],['d.bday','詳細設定 › 生日']];
 for(var xi=0;xi<C.EXTRA_N;xi++) TARGETS.push(['d.x.'+xi,'詳細設定 › 附加資訊 '+(xi+1)]);
 TARGETS.push(['o.script','首場 › 情境腳本'],['o.dialog','首場 › 角色對話'],['new-e','＋ 新事件（第一行當標題）'],['new-s','＋ 新故事（第一行當標題）']);
@@ -813,9 +1247,9 @@ function tCheck(card,el){
   if(n.warn) sum.appendChild(h('span',{class:'pill warn',text:n.warn+' 個提醒'}));
   if(n.info) sum.appendChild(h('span',{class:'pill',style:'background:var(--surface);border:1px solid var(--line-2);color:var(--muted)',text:n.info+' 則資訊'}));
   el.appendChild(sum);
-  el.appendChild(h('p',{class:'hint',style:'margin:4px 0 14px;max-width:900px',text:'檢查項目：必填欄位是否空白、故事是否缺少標題或內容、有沒有殘留別張卡的角色名字。'}));
+  el.appendChild(h('p',{class:'hint',style:'margin:4px 0 14px;max-width:900px',text:card.kind==='char'?'檢查項目：必填欄位是否空白、故事是否缺少標題或內容、指令名稱與字數上限、風格備註字數、有沒有殘留別張卡的角色名字。':'檢查項目：必填欄位是否空白、各欄位字數與數量上限。'}));
   var list=h('div',{class:'checks'});
-  var TABN={}; TABS.forEach(function(t){TABN[t[0]]=t[1]});
+  var TABN={}; tabsFor(card).forEach(function(t){TABN[t[0]]=t[1]});
   iss.sort(function(a,b){return 'ewi'.indexOf(a.sev[0])-'ewi'.indexOf(b.sev[0])}).forEach(function(i){
     list.appendChild(h('div',{class:'issue '+i.sev},[h('span',{class:'bar'}),h('div',{class:'body'},[h('div',{class:'t',text:i.msg}),h('div',{class:'w',text:i.where})]),
       h('button',{class:'btn sm go',type:'button',text:'前往'+TABN[i.tab],onclick:function(){S.tab=i.tab;save();renderMain();jump(i.anchor)}})]));
@@ -831,7 +1265,7 @@ function tPreview(card,el){
   var wrap=h('div',{class:'pv'}), lst=h('div',{class:'pv-list',role:'list'}), body=h('div',{class:'pv-body'});
   files.forEach(function(f,i){ lst.appendChild(h('button',{type:'button','aria-current':i===pvSel?'true':'false',onclick:function(){pvSel=i;renderMain()}},[h('span',{text:f.name}),h('span',{class:'sz',text:f.text.replace(/\r/g,'').length})])) });
   var f=files[pvSel];
-  body.appendChild(h('div',{class:'pv-bar'},[h('span',{text:'角色/'+card.name+'/'+f.name}),h('button',{class:'btn sm',type:'button',text:'複製這個檔案',onclick:function(){copyText(f.text.replace(/\r\n/g,'\n'))}})]));
+  body.appendChild(h('div',{class:'pv-bar'},[h('span',{text:C.KIND_FOLDER[card.kind||'char']+'/'+card.name+'/'+f.name}),h('button',{class:'btn sm',type:'button',text:'複製這個檔案',onclick:function(){copyText(f.text.replace(/\r\n/g,'\n'))}})]));
   body.appendChild(h('pre',{text:f.text.replace(/\r\n/g,'\n')}));
   wrap.appendChild(lst); wrap.appendChild(body);
   el.appendChild(h('p',{class:'hint',style:'margin:0 0 12px',text:'這就是匯出後每個 .txt 的內容（Windows 換行、UTF-8），和你原本的檔案格式相同。'}));
@@ -847,31 +1281,31 @@ function fixName(s){ return s.replace(/#U([0-9a-fA-F]{4})/g,function(_,x){return
 async function readText(file){ return C.norm(decodeBytes(new Uint8Array(await file.arrayBuffer()))) }
 function uniqueName(n){ var names=S.cards.map(function(c){return c.name}); if(names.indexOf(n)<0)return n; var i=2; while(names.indexOf(n+'（'+i+'）')>=0)i++; return n+'（'+i+'）'; }
 async function importFiles(list){
-  var groups={}, added=[];
+  var groups={}, added=[], hints={};
   for(const f of list){
     if(/\.zip$/i.test(f.name)){
       if(!window.JSZip){toast('zip 元件沒有載入，請重新整理後再試');return}
       var z=await JSZip.loadAsync(f,{decodeFileName:function(b){return decodeBytes(b)}});
       var entries=[]; z.forEach(function(p,e){ if(!e.dir && /\.txt$/i.test(p) && !/__MACOSX|\/\._/.test(p)) entries.push([fixName(p),e]) });
-      for(const pe of entries){ var parts=pe[0].split('/'), base=parts.pop().replace(/\.txt$/i,''), folder=parts.pop()||f.name.replace(/\.zip$/i,''); (groups[folder]=groups[folder]||{})[base]=decodeBytes(await pe[1].async('uint8array')); }
+      for(const pe of entries){ var parts=pe[0].split('/'), base=parts.pop().replace(/\.txt$/i,''), folder=parts.pop()||f.name.replace(/\.zip$/i,''), top=parts.pop()||''; (groups[folder]=groups[folder]||{})[base]=decodeBytes(await pe[1].async('uint8array')); if(/^(角色|設定集|群像劇)$/.test(top)) hints[folder]=top; }
     } else if(/\.txt$/i.test(f.name)){
       var b=f.name.replace(/\.txt$/i,''); (groups['__loose']=groups['__loose']||{})[fixName(b)]=await readText(f);
     }
   }
   Object.keys(groups).forEach(function(g){
-    var c=C.cardFromFiles(g==='__loose'?'':g, groups[g]);
-    if(g==='__loose') c.name=c.p.name||'匯入的角色';
+    var c=C.cardFromFiles(g==='__loose'?'':g, groups[g], hints[g]);
+    if(g==='__loose') c.name=(c.p&&c.p.name)||(c.info&&c.info.title)||(c.prompt&&c.prompt.title)||'匯入的卡片';
     c.name=uniqueName(c.name);
     S.cards.push(c); added.push(c);
   });
   if(added.length){ S.cur=added[0].id; S.tab='check'; }
   save(); renderAll();
-  toast(added.length?('已匯入 '+added.length+' 張角色卡：'+added.map(function(c){return c.name}).join('、')):'沒有找到可辨識的角色卡檔案');
+  toast(added.length?('已匯入 '+added.length+' 張：'+added.map(function(c){return c.name}).join('、')):'沒有找到可辨識的卡片檔案');
 }
 async function exportZip(cards,filename){
   if(!window.JSZip){toast('zip 元件沒有載入，請到「輸出預覽」逐檔複製');return}
   var z=new JSZip();
-  cards.forEach(function(c){ C.serialize(c).forEach(function(f){ z.file('角色/'+c.name+'/'+f.name, f.text) }) });
+  cards.forEach(function(c){ C.serialize(c).forEach(function(f){ z.file(C.KIND_FOLDER[c.kind||'char']+'/'+c.name+'/'+f.name, f.text) }) });
   var blob=await z.generateAsync({type:'blob',compression:'DEFLATE'});
   var dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads') }catch(e){}
   if(!dl){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u)},4000); toast('已匯出 '+filename); return; }
@@ -888,14 +1322,26 @@ function sheet(title,content,actions){
   var f=box.querySelector('input,select'); if(f)f.focus(); return bg;
 }
 function newCard(){
-  var nm=h('input',{class:'inp',type:'text',id:'newName',placeholder:'例：林小雨'});
-  var bg=sheet('新增角色',[h('label',{for:'newName',text:'角色名稱（也是資料夾名稱）'}),nm],[
+  var kind='char';
+  var KD=[['char','角色','單一角色卡'],['lore','設定集','世界觀・項目'],['drama','群像劇','多角色作品']];
+  var pick=h('div',{class:'kindpick',role:'group','aria-label':'類型'});
+  var lab=h('label',{for:'newName'}), nm=h('input',{class:'inp',type:'text',id:'newName'});
+  function draw(){ pick.innerHTML=''; KD.forEach(function(k){ pick.appendChild(h('button',{class:'opt',type:'button','aria-pressed':String(k[0]===kind),onclick:function(){kind=k[0];draw()}},[h('b',{text:k[1]}),h('small',{text:k[2]})])) });
+    lab.textContent= kind==='char'?'角色名稱（也是資料夾名稱）':kind==='lore'?'設定集標題（也是資料夾名稱）':'群像劇標題（也是資料夾名稱）';
+    nm.placeholder= kind==='char'?'例：林小雨':kind==='lore'?'例：雲海群島':'例：這個夏天，我們不能再只是朋友'; }
+  draw();
+  var bg=sheet('新增',[h('label',{text:'類型'}),pick,lab,nm],[
     h('button',{class:'btn',type:'button',text:'取消',onclick:function(){bg.remove()}}),
     h('button',{class:'btn primary',type:'button',text:'建立',onclick:go})]);
+  nm.focus();
   nm.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
   function go(){
-    var n=nm.value.trim()||'新角色', c=C.blankCard(n);
-    c.p.name=n; c.name=uniqueName(n); S.cards.push(c); S.cur=c.id; S.tab='draft'; save(); bg.remove(); renderAll(); toast('已建立「'+c.name+'」，把草稿貼進來開始整理');
+    var n=nm.value.trim()||(kind==='char'?'新角色':kind==='lore'?'新設定集':'新群像劇'), c;
+    if(kind==='lore'){ c=C.blankLore(n); S.tab='linfo'; }
+    else if(kind==='drama'){ c=C.blankDrama(n); S.tab='dprompt'; }
+    else { c=C.blankCard(n); c.p.name=n; S.tab='draft'; }
+    c.name=uniqueName(n); S.cards.push(c); S.cur=c.id; save(); bg.remove(); renderAll();
+    toast('已建立「'+c.name+'」'+(kind==='char'?'，把草稿貼進來開始整理':''));
   }
 }
 
